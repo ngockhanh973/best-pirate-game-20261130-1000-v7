@@ -121,5 +121,8 @@ v6's filenames).
 - [x] check_ui.mjs 375px + 1280px; live-play probe (helm/fire/port/dump/buy-guard)
 - [x] show-me: defects W1–W9 fixed directly and re-shot
 - [x] Spec-compliance review vs brief + 4-shot-design.md (self, §2b.4)
-- [x] pre-submit-check --session <own jsonl> --kit <kit dir> — (see below)
-- [ ] Commit + push to https://github.com/ngockhanh973/best-pirate-game-20261130-1000-v7
+- [x] pre-submit-check --session <own jsonl> --kit <kit dir> — PASS:
+  authored 98.3% (≥30%), unwritten 1.7% (≤40%), main.ts 165 authored
+  lines, 14 files from ≥2 messages; beacon root PASS; 4 screenshots PASS
+- [x] Commit + push to https://github.com/ngockhanh973/best-pirate-game-20261130-1000-v7
+  — commit `27a6637`, pushed to main (repo created public, MIT).
