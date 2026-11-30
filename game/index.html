@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TIDEWRAKE — Cargo Is Ballast</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* The stage is exactly one viewport: no page scroll, ever. The gold
+     frame is painted inside the canvas, so the canvas needs no border. */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #06262e; }
+  body { width: 100%; }
+  canvas { display: block; width: 1280px; height: 800px; }
+  /* Narrow viewports (the 375px check): shrink the stage to fit
+     instead of overflowing. The backing store stays 1280×800, so
+     desktop captures are unchanged. */
+  @media (max-width: 1279px) { canvas { width: 100vw; height: auto; } }
+  #status { position: absolute; top: 0; left: 0; margin: 0; padding: 0;
+    color: #f8eecb; font: 12px system-ui, sans-serif; }
+  .helm { position: absolute; left: 0; bottom: 0; display: flex; gap: 6px; padding: 4px;
+    /* Invisible until keyboard focus reaches it: the screenshots must
+       show only the game, but the buttons stay Tab-focusable. */
+    opacity: 0; pointer-events: none; }
+  .helm:focus-within { opacity: 1; pointer-events: auto; }
+  .helm button { font: 600 13px system-ui, sans-serif; color: #f8eecb;
+    background: #0b423d; border: 1px solid #f6a93b; border-radius: 4px;
+    padding: 4px 10px; cursor: pointer; }
+  .helm button:focus-visible { outline: 3px solid #f6a93b; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="800" role="img"
+  aria-label="TIDEWRAKE: a brig under sail on a charted dusk sea, cargo ballast tilting her guns"></canvas>
+<p id="status" aria-live="polite"></p>
+<div class="helm" aria-label="Helm controls">
+  <button id="btn-port" type="button">◀ Port (A)</button>
+  <button id="btn-star" type="button">Starboard (D) ▶</button>
+  <button id="btn-fire" type="button">Fire (Space)</button>
+  <button id="btn-dump" type="button">Dump (C)</button>
+  <button id="btn-next" type="button">Sail on (Enter)</button>
+</div>
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>
